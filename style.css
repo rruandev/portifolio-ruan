@@ -81,3 +81,29 @@ b,strong{font-weight:600}
 }
 @media(max-width:480px){.passos{grid-template-columns:1fr}.robo{padding:26px}.botao.pequeno{font-size:.82rem;padding:7px 12px}.marca{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.msg{animation:none}}
+
+/* ===== Movimento (mesma linguagem do LIFE OS) ===== */
+/* arcos de brasa no fundo */
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fundo::before,.fundo::after{content:"";position:absolute;border-radius:50%;will-change:transform;animation:arco-entra 1.6s cubic-bezier(.2,.7,.2,1) both,arco-respira 34s ease-in-out 1.6s infinite alternate}
+.fundo::before{width:150vmax;height:150vmax;left:-78vmax;top:-22vmax;opacity:.3;background:radial-gradient(closest-side,transparent 61%,#7a2e0866 66%,#ff8a2b 70%,#7a2e0866 74%,transparent 82%);filter:blur(34px)}
+.fundo::after{width:96vmax;height:96vmax;left:-46vmax;top:14vmax;opacity:.18;background:radial-gradient(closest-side,#7a2e0866 0%,transparent 46%,transparent 64%,#ff8a2b 72%,transparent 84%);filter:blur(46px);animation-delay:.15s,1.75s;animation-duration:1.6s,46s;animation-direction:normal,alternate-reverse}
+@keyframes arco-entra{from{opacity:0;transform:scale(.92) rotate(-6deg)}}
+@keyframes arco-respira{from{transform:rotate(0) scale(1)}to{transform:rotate(9deg) scale(1.07)}}
+/* entrada em cascata */
+.sobe{opacity:0}
+.sobe.entrou{opacity:1;animation:sobe .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*38ms + 60ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}}
+/* resposta ao toque */
+.botao,.abas button,.janela,.perfil{transition:transform .18s cubic-bezier(.3,.7,.2,1),background-color .18s,color .18s,filter .18s,border-color .18s}
+.botao:active,.abas button:active,.janela:active,.perfil:active{transform:scale(.96)}
+/* pílula que desliza */
+.abas,.topo nav{position:relative}
+.pilula{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+.pilula i{display:block;width:100%;height:100%;border-radius:14px;background:var(--laranja);box-shadow:0 6px 20px -6px var(--laranja)}
+.abas button{position:relative;z-index:1}
+.abas.com-pilula button[aria-pressed=true]{background:transparent;border-color:transparent;color:var(--preto)}
+.topo nav a{position:relative;z-index:1;padding:5px 12px}
+.topo nav{gap:6px}
+.topo nav a.ativo,.topo nav a.ativo:hover{color:var(--preto)}
+@media(prefers-reduced-motion:reduce){.fundo::before,.fundo::after,.sobe.entrou{animation:none}.botao,.abas button,.janela,.perfil{transition:none}}

@@ -48,3 +48,95 @@ document.querySelectorAll('[data-demo]').forEach(botao => {
 });
 
 mostrar('espeto');
+
+// ===== Movimento (mesma linguagem do LIFE OS) =====
+// Mola amortecida, calculada quadro a quadro para a Web Animations API
+function mola(rigidez, amortecimento, massa = 1) {
+  const quadros = [];
+  let x = 0, v = 0;
+  for (let i = 0; i < 180; i++) {
+    for (let j = 0; j < 4; j++) {
+      v += ((rigidez * (1 - x) - amortecimento * v) / massa) / 240;
+      x += v / 240;
+    }
+    quadros.push(x);
+    if (Math.abs(1 - x) < 0.001 && Math.abs(v) < 0.01) break;
+  }
+  quadros.push(1);
+  return quadros;
+}
+function animar(el, quadro, rigidez, amortecimento, massa) {
+  if (calmo) return;
+  const pontos = mola(rigidez, amortecimento, massa);
+  el.animate(pontos.map(quadro), { duration: pontos.length * 1000 / 60, easing: 'linear' });
+}
+
+// Pílula que desliza até o item ativo, esticando como uma gota
+function criarPilula(caixaPai) {
+  const p = document.createElement('span');
+  p.className = 'pilula';
+  p.setAttribute('aria-hidden', 'true');
+  p.appendChild(document.createElement('i'));
+  caixaPai.prepend(p);
+  caixaPai.classList.add('com-pilula');
+  let atual = null;
+  return alvo => {
+    if (!alvo) { p.style.opacity = 0; atual = null; return; }
+    const antes = atual && { x: atual.offsetLeft, w: atual.offsetWidth };
+    const desliza = atual && atual !== alvo;
+    atual = alvo;
+    Object.assign(p.style, { opacity: 1, width: alvo.offsetWidth + 'px', height: alvo.offsetHeight + 'px', transform: `translate(${alvo.offsetLeft}px, ${alvo.offsetTop}px)` });
+    if (!desliza) return;
+    animar(p, t => ({
+      transform: `translate(${antes.x + (alvo.offsetLeft - antes.x) * t}px, ${alvo.offsetTop}px)`,
+      width: antes.w + (alvo.offsetWidth - antes.w) * t + 'px'
+    }), 330, 30, 0.9);
+    animar(p.firstChild, t => ({ transform: `scale(${1.22 - 0.22 * t}, ${0.86 + 0.14 * t})` }), 260, 17);
+  };
+}
+
+const abas = document.querySelector('.abas');
+const pilulaAbas = criarPilula(abas);
+const abaAtiva = () => abas.querySelector('[aria-pressed="true"]');
+pilulaAbas(abaAtiva());
+let indice = 0;
+abas.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+  pilulaAbas(b);
+  if (i === indice) return;
+  // a conversa entra pelo lado para onde a escolha andou
+  const direcao = i > indice ? 1 : -1;
+  indice = i;
+  animar(document.querySelector('.fone'), t => ({ transform: `translateX(${direcao * 48 * (1 - t)}px)`, opacity: Math.min(1, t * 1.4) }), 240, 28, 0.9);
+}));
+
+const nav = document.querySelector('.topo nav');
+const pilulaNav = criarPilula(nav);
+const links = [...nav.querySelectorAll('a')];
+let linkAtivo = null;
+function marcarSecao() {
+  const linha = window.innerHeight * 0.4;
+  const novo = links.find(a => {
+    const r = document.querySelector(a.hash).getBoundingClientRect();
+    return r.top <= linha && r.bottom > linha;
+  }) || null;
+  if (novo === linkAtivo) return;
+  linkAtivo = novo;
+  links.forEach(a => a.classList.toggle('ativo', a === novo));
+  pilulaNav(novo);
+}
+window.addEventListener('scroll', marcarSecao, { passive: true });
+window.addEventListener('resize', () => { pilulaAbas(abaAtiva()); pilulaNav(linkAtivo); });
+document.fonts.ready.then(() => { pilulaAbas(abaAtiva()); marcarSecao(); });
+
+// Entrada em cascata conforme os blocos aparecem na tela
+if (!calmo && 'IntersectionObserver' in window) {
+  const grupos = ['.hero-texto > *', '.faixa > h2', '.robo, .robo li', '.projeto', '.extra', '.passos li', '.sobre > img, .sobre > div > *', '.contato > *'];
+  const observador = new IntersectionObserver(entradas => {
+    entradas.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.setProperty('--i', i);
+      e.target.classList.add('entrou');
+      observador.unobserve(e.target);
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll(grupos.join(',')).forEach(el => { el.classList.add('sobe'); observador.observe(el); });
+}
