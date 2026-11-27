@@ -1,476 +1,115 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruan Ribeiro Cunha | Dev & Eventos</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <!-- PROTEÇÃO DE CONTEÚDO -->
-  <style>
-    img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
-    a, button, input, label, select, textarea, [onclick] { pointer-events: all !important; }
-    ::selection { background: transparent; }
-    ::-moz-selection { background: transparent; }
-    body, p, h1, h2, h3, h4, h5, h6, span, li, td, th, div {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      user-select: none;
-    }
-    input, textarea { -webkit-user-select: text !important; user-select: text !important; }
-    #_protectToast {
-      position: fixed; bottom: 24px; left: 50%;
-      transform: translateX(-50%) translateY(70px);
-      z-index: 99999; background: #0d1f2d;
-      color: rgba(255,255,255,.75); font-size: 13px;
-      font-family: sans-serif; font-weight: 300;
-      padding: 13px 22px; border-radius: 3px;
-      border: 1px solid rgba(255,255,255,.12);
-      white-space: nowrap; pointer-events: none;
-      transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s;
-      opacity: 0;
-    }
-    #_protectToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruan Ribeiro | TI, IA e automação em Brasília</title>
+<meta name="description" content="Crio sites e robôs de atendimento no WhatsApp para clínicas, restaurantes e lojas em Sobradinho e Brasília-DF.">
+<meta property="og:title" content="Ruan Ribeiro | TI, IA e automação">
+<meta property="og:description" content="Seu negócio atendendo no WhatsApp, até quando você está ocupado.">
+<meta property="og:image" content="https://portifolio-ruan.vercel.app/img/ruan.webp">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-
-  <!-- ===== NAV ===== -->
-  <nav class="nav" id="nav">
-    <div class="nav-logo">rr<span>.</span>dev</div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#contato">Contato</a></li>
-    </ul>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
-  </nav>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="hero-tag">oi, me chamo</p>
-      <h1 class="hero-title">Ruan Ribeiro<br /><span>Cunha</span></h1>
-      <p class="hero-sub"><span class="typed" id="typed"></span></p>
-      <div class="hero-btns">
-        <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
-        <a href="#contato" class="btn btn-outline">Contato</a>
-      </div>
+<header class="topo">
+  <a class="marca" href="#inicio">Ruan Ribeiro</a>
+  <nav><a href="#automacoes">Automações</a><a href="#sites">Sites</a><a href="#sobre">Sobre</a></nav>
+  <a class="botao pequeno" href="https://wa.me/5561991893159?text=Oi%20Ruan%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="trio" aria-hidden="true"><span>IA</span><span>Automação</span><span>Ruan</span></div>
+  <div class="hero-texto">
+    <a class="perfil" href="https://instagram.com/rruanribeiroo" target="_blank" rel="noopener"><img src="img/ruan.webp?v=2" alt="" width="30" height="30">@rruanribeiroo</a>
+    <h1>Seu negócio atendendo no WhatsApp, <strong>até quando você está ocupado.</strong></h1>
+    <p class="caixa">Sites e robôs com <b>inteligência artificial e automação.</b></p>
+    <p>Sou o Ruan, de Sobradinho-DF. Trabalho com clínicas, restaurantes e lojas.</p>
+    <div class="acoes">
+      <a class="botao amarelo" href="https://wa.me/5561991893159?text=Oi%20Ruan%21%20Quero%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir orçamento</a>
+      <a class="link claro" href="#sites">Ver trabalhos</a>
     </div>
-
-    <div class="hero-visual">
-      <div class="code-card">
-        <div class="code-header">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-          <span class="code-title">dev.js</span>
-        </div>
-        <pre class="code-body"><code><span class="c-purple">const</span> <span class="c-blue">ruan</span> = {
-  <span class="c-cyan">nome</span>:    <span class="c-green">"Ruan Ribeiro"</span>,
-  <span class="c-cyan">cargo</span>:   <span class="c-green">"Fundador & Dev"</span>,
-  <span class="c-cyan">agencia</span>: <span class="c-green">"Marketing Digital"</span>,
-  <span class="c-cyan">skills</span>:  [
-    <span class="c-green">"HTML"</span>, <span class="c-green">"CSS"</span>,
-    <span class="c-green">"JS"</span>,   <span class="c-green">"Python"</span>
-  ],
-  <span class="c-cyan">status</span>:  <span class="c-ok">"disponível ✓"</span>
-}</code></pre>
-      </div>
+  </div>
+  <div class="demo">
+    <div class="abas" role="group" aria-label="Escolha a demonstração">
+      <button type="button" data-demo="espeto" aria-pressed="true">Restaurante</button>
+      <button type="button" data-demo="clinica" aria-pressed="false">Clínica</button>
     </div>
+    <div class="fone"><div class="fone-topo"><b id="demoNome">Rafaela</b><span id="demoSub">atendente virtual</span></div><div class="conversa" id="conversa" aria-live="polite"></div></div>
+    <p class="nota">Conversa de exemplo para demonstração.</p>
+  </div>
+  <div class="trio" aria-hidden="true"><span>IA</span><span>Automação</span><span>Ruan</span></div>
+</section>
 
-    <div class="hero-glow"></div>
-  </section>
+<section class="faixa" id="automacoes">
+  <h2>Automações <strong>que já construí.</strong></h2>
+  <div class="robos">
+    <article class="robo">
+      <p class="robo-nome">Rafaela</p>
+      <h3>Central do Espeto</h3>
+      <p>Robô de WhatsApp para espetaria em Sobradinho.</p>
+      <ul><li>Atende o cliente na conversa</li><li>Anota o pedido</li><li>Envia o pedido para a cozinha</li><li>Painel para acompanhar conversas e pedidos</li></ul>
+    </article>
+    <article class="robo">
+      <p class="robo-nome">Fátima</p>
+      <h3>MedicMais</h3>
+      <p>Robô de WhatsApp para clínica médica e odontológica.</p>
+      <ul><li>Atende o paciente na conversa</li><li>Ajuda a marcar a consulta</li><li>Painel para a equipe da clínica</li></ul>
+    </article>
+  </div>
+</section>
 
-  <!-- ===== SOBRE ===== -->
-  <section class="section" id="sobre">
-    <div class="container">
-      <h2 class="section-title">Sobre <span>mim</span></h2>
-      <div class="sobre-grid">
-        <div class="sobre-foto fade-in">
-          <div class="foto-wrapper">
-            <img src="foto.jpg" alt="Ruan Ribeiro Cunha" class="foto-img" />
-            <div class="foto-ring"></div>
-          </div>
-        </div>
+<section class="faixa clara" id="sites">
+  <h2>Sites <strong>publicados.</strong></h2>
+  <div class="grade"><article class="projeto">
+  <a class="janela" href="https://medicmais-sobradinho-site.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site MedicMais"><span class="barra"><i></i><i></i><i></i></span><img src="img/medicmais.webp" alt="Tela inicial do site MedicMais" width="1280" height="800" loading="lazy"></a>
+  <h3>MedicMais</h3><p class="tipo">Clínica médica e odontológica, Sobradinho</p><p>Tratamentos, avaliações e agendamento pelo WhatsApp em uma página.</p>
+  <a class="link" href="https://medicmais-sobradinho-site.vercel.app/" target="_blank" rel="noopener">Abrir o site</a>
+</article><article class="projeto">
+  <a class="janela" href="https://luiza-rabelo-site.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Luiza Rabelo"><span class="barra"><i></i><i></i><i></i></span><img src="img/luiza.webp" alt="Tela inicial do site Luiza Rabelo" width="1280" height="800" loading="lazy"></a>
+  <h3>Luiza Rabelo</h3><p class="tipo">Moda feminina e semijoias, Sobradinho</p><p>Catálogo por categoria com sacola que envia o pedido pronto para o WhatsApp da loja.</p>
+  <a class="link" href="https://luiza-rabelo-site.vercel.app/" target="_blank" rel="noopener">Abrir o site</a>
+</article><article class="projeto">
+  <a class="janela" href="https://lorrane-nail-beauty.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Lorrane Ribeiro Nail Beauty"><span class="barra"><i></i><i></i><i></i></span><img src="img/lorrane.webp" alt="Tela inicial do site Lorrane Ribeiro Nail Beauty" width="1280" height="800" loading="lazy"></a>
+  <h3>Lorrane Ribeiro Nail Beauty</h3><p class="tipo">Nail designer, Sobradinho</p><p>Serviços, galeria e agendamento de horário pelo WhatsApp.</p>
+  <a class="link" href="https://lorrane-nail-beauty.vercel.app/" target="_blank" rel="noopener">Abrir o site</a>
+</article><article class="projeto">
+  <a class="janela" href="https://distrito-solar.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Distrito Solar"><span class="barra"><i></i><i></i><i></i></span><img src="img/distrito.webp" alt="Tela inicial do site Distrito Solar" width="1280" height="800" loading="lazy"></a>
+  <h3>Distrito Solar</h3><p class="tipo">Energia solar, Brasília e DF</p><p>Site feito para o visitante pedir orçamento.</p>
+  <a class="link" href="https://distrito-solar.vercel.app/" target="_blank" rel="noopener">Abrir o site</a>
+</article></div>
+  <p class="extra">Também fiz o catálogo com painel da <a href="https://fc-closet.vercel.app/" target="_blank" rel="noopener">FC Closet</a>, loja de moda feminina.</p>
+</section>
 
-        <div class="sobre-text fade-in">
-          <p>
-            Fundei minha agência porque vi muitos negócios em
-            <strong>Brasília</strong> perdendo clientes por não ter presença
-            digital. Hoje crio sites que de fato geram resultado — já atendi
-            <strong>barbearias, empresas de energia solar, floriculturas</strong>
-            e outros.
-          </p>
-          <p>
-            Paralelamente, trabalho com <strong>eventos</strong>. Fui um dos
-            criadores do <strong>Extase Fest</strong>, trabalhei na cobertura da
-            <strong>Jet Party</strong> e tenho projetos chegando como
-            <strong>Na Praia</strong> e <strong>Expomix</strong>.
-          </p>
-          <div class="sobre-tags">
-            <span>Fundador de Agência</span>
-            <span>Marketing Digital</span>
-            <span>Sites para negócios</span>
-            <span>Promotor de Eventos</span>
-            <span>Brasília</span>
-          </div>
-        </div>
+<section class="faixa" id="processo">
+  <h2>Como <strong>funciona.</strong></h2>
+  <ol class="passos">
+    <li><h3>Conversa</h3><p>Você me conta como atende hoje e onde perde tempo ou cliente.</p></li>
+    <li><h3>Proposta</h3><p>Envio o que será feito, o prazo e o valor.</p></li>
+    <li><h3>Construção</h3><p>Você acompanha a prévia e pede ajustes antes de ir ao ar.</p></li>
+    <li><h3>No ar</h3><p>Publico e combinamos como fica o suporte.</p></li>
+  </ol>
+</section>
 
-        <div class="sobre-stats">
-          <div class="stat fade-in">
-            <span class="stat-num" data-target="4">0</span>
-            <span class="stat-label">Lojas atendidas</span>
-          </div>
-          <div class="stat fade-in">
-            <span class="stat-num" data-target="7">0</span>
-            <span class="stat-label">Projetos</span>
-          </div>
-          <div class="stat fade-in">
-            <span class="stat-num" data-target="2">0</span>
-            <span class="stat-label">Anos de agência</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="faixa clara sobre" id="sobre">
+  <img src="img/ruan.webp?v=2" alt="Ruan Ribeiro de blazer cinza" width="720" height="900" loading="lazy">
+  <div>
+    <h2>TI, inteligência artificial <strong>e automação.</strong></h2>
+    <p>Sou Ruan Ribeiro Cunha, de Sobradinho-DF. Gosto de TI desde pequeno e fiz um curso de dois anos no Senac.</p>
+    <p>Uso inteligência artificial para criar sites e robôs de WhatsApp que tiram tarefas repetitivas da rotina: atender, anotar pedidos e ajudar a marcar consultas.</p>
+    <ul class="areas"><li>Inteligência artificial</li><li>Automação de atendimento</li><li>n8n</li><li>Python</li><li>JavaScript</li><li>HTML e CSS</li></ul>
+    <p><a class="link" href="https://github.com/rruandev" target="_blank" rel="noopener">Meu código no GitHub</a></p>
+  </div>
+</section>
+</main>
 
-  <!-- ===== SKILLS ===== -->
-  <section class="section section-alt" id="skills">
-    <div class="container">
-      <h2 class="section-title">Minha <span>Stack</span></h2>
-      <div class="skills-grid">
-
-        <div class="skill-card fade-in" data-skill="html">
-          <div class="skill-logo">&lt;/&gt;</div>
-          <h3>HTML</h3>
-          <p>A base de tudo que construo.</p>
-          <div class="skill-uses">
-            <span>Sites de negócios</span>
-            <span>Landing pages</span>
-            <span>SEO on-page</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in" data-skill="css">
-          <div class="skill-logo">{s}</div>
-          <h3>CSS</h3>
-          <p>Cuido da cara do site — layout, cores, movimento.</p>
-          <div class="skill-uses">
-            <span>Identidade visual</span>
-            <span>Animações</span>
-            <span>Mobile first</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in" data-skill="js">
-          <div class="skill-logo">JS</div>
-          <h3>JavaScript</h3>
-          <p>Tudo que precisa de lógica e interação.</p>
-          <div class="skill-uses">
-            <span>Formulários</span>
-            <span>Integrações</span>
-            <span>APIs</span>
-          </div>
-        </div>
-
-        <div class="skill-card fade-in" data-skill="py">
-          <div class="skill-logo">Py</div>
-          <h3>Python</h3>
-          <p>Back-end, automações e scripts internos.</p>
-          <div class="skill-uses">
-            <span>Flask</span>
-            <span>Automações</span>
-            <span>Back-end</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PROJETOS ===== -->
-  <section class="section" id="projetos">
-    <div class="container">
-      <h2 class="section-title">O que já <span>fiz</span></h2>
-      <div class="projects-grid">
-
-        <div class="project-card fade-in project-agency" data-url="https://agencia-ruan.vercel.app/">
-          <div class="project-header">
-            <span class="project-lang agency">Agência</span>
-            <div class="project-links">
-              <a href="https://agencia-ruan.vercel.app/" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Agência Ruan</h3>
-          <p>O site da minha agência. Criado para mostrar o que a gente faz e atrair clientes em Brasília.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://distrito-solar.vercel.app/">
-          <div class="project-header">
-            <span class="project-lang solar">HTML / CSS</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/distrito-solar" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-              <a href="https://distrito-solar.vercel.app/" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Distrito Solar</h3>
-          <p>Site institucional para empresa de energia solar em Brasília, focado em captação de leads e conversão.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://lorrane-nail-beauty.vercel.app/">
-          <div class="project-header">
-            <span class="project-lang nail" style="background:rgba(184,146,90,.15);color:#b8925a;">Nail Design</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/lorrane-nail-beauty" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-              <a href="https://lorrane-nail-beauty.vercel.app/" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Lorrane Ribeiro Nail Beauty</h3>
-          <p>Site premium para nail designer em Sobradinho-DF. Galeria, agendamento via WhatsApp, FAQ e design editorial de agência.</p>
-        </div>
-
-        <div class="project-card fade-in em-andamento">
-          <div class="project-header">
-            <span class="project-lang barber">HTML / CSS</span>
-            <div class="project-links">
-              <span class="badge-wip">Em andamento</span>
-            </div>
-          </div>
-          <h3>Barbearia</h3>
-          <p>Site para barbearia com agendamento e galeria de cortes. Em desenvolvimento.</p>
-        </div>
-
-
-        <div class="project-card fade-in" data-url="https://extasefest.com.br">
-          <div class="project-header">
-            <span class="project-lang fest">HTML / CSS</span>
-            <div class="project-links">
-              <a href="https://extasefest.com.br" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Extase Fest</h3>
-          <p>Site do festival que ajudei a criar em Brasília. Programação, ingressos e tudo mais.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://projeto-floricultura-sigma.vercel.app">
-          <div class="project-header">
-            <span class="project-lang html">HTML</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/projeto-floricultura" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-              <a href="https://projeto-floricultura-sigma.vercel.app" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Floricultura</h3>
-          <p>Site para floricultura local com catálogo de produtos e contato direto pelo WhatsApp.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://portfolio-rafael-rego.vercel.app/">
-          <div class="project-header">
-            <span class="project-lang html">HTML</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/portfolio-rafael-rego" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-              <a href="https://portfolio-rafael-rego.vercel.app/" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Portfólio Rafael Rego</h3>
-          <p>Portfólio para o Rafael Rego, produtor de eventos de Brasília que trabalha com os maiores festivais da região.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://passfest-landing.vercel.app">
-          <div class="project-header">
-            <span class="project-lang html">HTML</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/passfest-landing" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-              <a href="https://passfest-landing.vercel.app" target="_blank" rel="noopener" title="Ver ao vivo">↗</a>
-            </div>
-          </div>
-          <h3>Passfest</h3>
-          <p>Landing page para o Passfest — plataforma de ingressos focada em festivais.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://github.com/rruandev/performance-app">
-          <div class="project-header">
-            <span class="project-lang html">HTML</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/performance-app" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-            </div>
-          </div>
-          <h3>Performance App</h3>
-          <p>App web para acompanhar indicadores de desempenho de negócios em tempo real.</p>
-        </div>
-
-        <div class="project-card fade-in" data-url="https://github.com/rruandev/PROJETO_RESTAURANTE">
-          <div class="project-header">
-            <span class="project-lang python">Python</span>
-            <div class="project-links">
-              <a href="https://github.com/rruandev/PROJETO_RESTAURANTE" target="_blank" rel="noopener" title="Ver no GitHub">⟨/⟩</a>
-            </div>
-          </div>
-          <h3>Projeto Restaurante</h3>
-          <p>Sistema de pedidos feito em Python — um dos meus primeiros projetos back-end.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVIÇOS ===== -->
-  <section class="section" id="servicos">
-    <div class="container">
-      <h2 class="section-title">Como posso <span>ajudar</span></h2>
-      <p class="servicos-sub">Sem contrato longo. Sem papo de agência grande.</p>
-
-      <div class="planos-grid">
-
-        <!-- Plano Simples -->
-        <div class="plano-card fade-in">
-          <div class="plano-header">
-            <h3>Site Simples</h3>
-            <p class="plano-desc">Ideal para negócios que precisam de presença digital rápida e profissional</p>
-          </div>
-          <div class="plano-preco">
-            <span class="preco-label">a partir de</span>
-            <span class="preco-valor">R$ 200</span>
-          </div>
-          <ul class="plano-features">
-            <li><span class="check">✓</span> Site completo do zero</li>
-            <li><span class="check">✓</span> Design personalizado</li>
-            <li><span class="check">✓</span> Responsivo (mobile + desktop)</li>
-            <li><span class="check">✓</span> Seções: início, sobre, contato</li>
-            <li><span class="check">✓</span> Entrega rápida</li>
-          </ul>
-          <a href="https://wa.me/55619991893159?text=Oi%20Ruan!%20Quero%20um%20site%20simples" target="_blank" rel="noopener" class="btn btn-outline plano-btn">
-            Quero meu site
-          </a>
-        </div>
-
-        <!-- Plano Pacote -->
-        <div class="plano-card plano-destaque fade-in">
-          <div class="plano-badge">Mais completo</div>
-          <div class="plano-header">
-            <h3>Site + Marketing</h3>
-            <p class="plano-desc">Site profissional com gestão de marketing digital para crescer nas redes</p>
-          </div>
-          <div class="plano-preco">
-            <span class="preco-label">valor</span>
-            <span class="preco-valor">Consultar</span>
-          </div>
-          <ul class="plano-features">
-            <li><span class="check">✓</span> Tudo do plano simples</li>
-            <li><span class="check">✓</span> Gestão de redes sociais</li>
-            <li><span class="check">✓</span> Criação de conteúdo</li>
-            <li><span class="check">✓</span> Estratégia de crescimento</li>
-            <li><span class="check">✓</span> Suporte contínuo</li>
-          </ul>
-          <a href="https://wa.me/55619991893159?text=Oi%20Ruan!%20Tenho%20interesse%20no%20pacote%20Site%20%2B%20Marketing" target="_blank" rel="noopener" class="btn btn-primary plano-btn">
-            Falar no WhatsApp
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTATO ===== -->
-  <section class="section section-alt" id="contato">
-    <div class="container contato-container">
-      <h2 class="section-title">Bora <span>conversar?</span></h2>
-      <p class="contato-sub">Me chama no WhatsApp, respondo rápido.</p>
-      <div class="contato-links">
-        <a href="https://wa.me/55619991893159" target="_blank" rel="noopener" class="contato-card fade-in">
-          <span class="contato-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.1-1.34A9.93 9.93 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm4.49 13.17c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12s-.62.78-.76.94c-.14.16-.28.18-.52.06-.24-.12-1.02-.37-1.93-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3s-.84.82-.84 2 .86 2.32.98 2.48c.12.16 1.69 2.57 4.09 3.6.57.25 1.02.39 1.36.5.57.18 1.09.15 1.5.09.46-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-          </span>
-          <span class="contato-name">WhatsApp</span>
-          <span class="contato-user">+55 61 99918-9315</span>
-        </a>
-        <a href="https://instagram.com/rruanribeiroo" target="_blank" rel="noopener" class="contato-card fade-in">
-          <span class="contato-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          </span>
-          <span class="contato-name">Instagram</span>
-          <span class="contato-user">@rruanribeiroo</span>
-        </a>
-        <a href="https://github.com/rruandev" target="_blank" rel="noopener" class="contato-card fade-in">
-          <span class="contato-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </span>
-          <span class="contato-name">GitHub</span>
-          <span class="contato-user">@rruandev</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="footer-inner">
-
-      <div class="footer-brand">
-        <span class="footer-logo">rr<span>.</span>dev</span>
-        <p>Faço sites pra negócios em Brasília<br />e vou a todo evento que aparece.</p>
-      </div>
-
-      <div class="footer-nav">
-        <span class="footer-nav-title">Navegação</span>
-        <a href="#sobre">Sobre</a>
-        <a href="#skills">Skills</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#contato">Contato</a>
-      </div>
-
-      <div class="footer-social">
-        <span class="footer-nav-title">Redes</span>
-        <a href="https://wa.me/55619991893159" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://instagram.com/rruanribeiroo" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/rruandev" target="_blank" rel="noopener">GitHub</a>
-      </div>
-
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 <span class="footer-name">Ruan Ribeiro Cunha</span> · Feito por mim, pra mim.</p>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-
-  <!-- JS PROTEÇÃO -->
-  <div id="_protectToast">© Conteúdo protegido — todos os direitos reservados</div>
-  <script>
-    (function() {
-      function showMsg() {
-        var t = document.getElementById('_protectToast');
-        if (!t) return;
-        t.classList.add('show');
-        clearTimeout(t._timer);
-        t._timer = setTimeout(function() { t.classList.remove('show'); }, 2800);
-      }
-      document.addEventListener('contextmenu', function(e) { e.preventDefault(); showMsg(); });
-      document.addEventListener('keydown', function(e) {
-        var k = e.key ? e.key.toLowerCase() : '';
-        var blocked =
-          (e.ctrlKey && ['u','s','a','p'].includes(k));
-        if (blocked) {
-          e.preventDefault();
-          if (k === 'u') showMsg();
-        }
-      });
-      document.addEventListener('dragstart', function(e) {
-        if (e.target.tagName === 'IMG') e.preventDefault();
-      });
-      document.querySelectorAll('img').forEach(function(img) {
-        img.setAttribute('draggable', 'false');
-      });
-    })();
-  </script>
+<footer class="contato" id="contato">
+  <h2>Conta como é <strong>o seu atendimento hoje.</strong></h2>
+  <a class="botao amarelo" href="https://wa.me/5561991893159?text=Oi%20Ruan%21%20Quero%20te%20contar%20como%20%C3%A9%20o%20atendimento%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  <p>(61) 99189-3159<br><a href="https://instagram.com/rruanribeiroo" target="_blank" rel="noopener">@rruanribeiroo</a></p>
+  <p class="fim">© 2026 Ruan Ribeiro Cunha</p>
+</footer>
+<script src="script.js?v=2"></script>
 </body>
 </html>
-
-
-
-

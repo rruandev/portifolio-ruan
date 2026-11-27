@@ -1,167 +1,50 @@
-/* =====================================================
-   RUAN RIBEIRO CUNHA — Portfolio Script
-   ===================================================== */
+// Demonstração de conversa no topo (exemplo fictício, sem dados de clientes)
+const demos = {
+  espeto: { nome: 'Rafaela', sub: 'atendente virtual de restaurante', msgs: [
+    ['cliente', 'Boa noite, quero fazer um pedido'],
+    ['robo-msg', 'Boa noite! Pode me dizer o que vai querer?'],
+    ['cliente', '2 espetos de carne e 1 refrigerante'],
+    ['robo-msg', 'Anotado: 2 espetos de carne e 1 refrigerante. Confirma?'],
+    ['cliente', 'Confirmo'],
+    ['aviso', 'Pedido enviado para a cozinha']
+  ]},
+  clinica: { nome: 'Fátima', sub: 'atendente virtual de clínica', msgs: [
+    ['cliente', 'Oi, queria marcar uma consulta'],
+    ['robo-msg', 'Claro! É com o médico ou com o dentista?'],
+    ['cliente', 'Dentista'],
+    ['robo-msg', 'Qual período fica melhor: manhã ou tarde?'],
+    ['cliente', 'Tarde'],
+    ['robo-msg', 'Certo. Vou separar os horários da tarde para você escolher.']
+  ]}
+};
 
-/* ===== TYPED ANIMATION ===== */
-const words = ['crio sites que vendem', 'fundador de agência', 'trabalho com eventos', 'baseado em Brasília'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+const caixa = document.getElementById('conversa');
+const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers = [];
 
-function type() {
-  const el = document.getElementById('typed');
-  if (!el) return;
-
-  const word = words[wordIndex];
-
-  if (isDeleting) {
-    charIndex--;
-  } else {
-    charIndex++;
-  }
-
-  el.textContent = word.slice(0, charIndex);
-
-  let delay = isDeleting ? 70 : 110;
-
-  if (!isDeleting && charIndex === word.length) {
-    delay = 2200;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    wordIndex = (wordIndex + 1) % words.length;
-    delay = 450;
-  }
-
-  setTimeout(type, delay);
+function mostrar(chave) {
+  const d = demos[chave];
+  timers.forEach(clearTimeout);
+  timers = [];
+  caixa.textContent = '';
+  document.getElementById('demoNome').textContent = d.nome;
+  document.getElementById('demoSub').textContent = d.sub;
+  d.msgs.forEach(([tipo, texto], i) => {
+    const add = () => {
+      const m = document.createElement('p');
+      m.className = 'msg ' + tipo;
+      m.textContent = texto;
+      caixa.appendChild(m);
+    };
+    if (calmo) add(); else timers.push(setTimeout(add, 400 + i * 900));
+  });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  setTimeout(type, 600);
-});
-
-/* ===== NAV: scroll class ===== */
-const nav = document.getElementById('nav');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 40) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
-  }
-}, { passive: true });
-
-/* ===== NAV: mobile menu ===== */
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-
-menuBtn?.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
-
-// Fecha o menu ao clicar em um link
-navLinks?.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
+document.querySelectorAll('[data-demo]').forEach(botao => {
+  botao.addEventListener('click', () => {
+    document.querySelectorAll('[data-demo]').forEach(b => b.setAttribute('aria-pressed', b === botao));
+    mostrar(botao.dataset.demo);
   });
 });
 
-/* ===== NAV: active link no scroll ===== */
-const sections = document.querySelectorAll('section[id]');
-const links = document.querySelectorAll('.nav-links a');
-
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      links.forEach(link => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === `#${entry.target.id}`
-        );
-      });
-    }
-  });
-}, { threshold: 0.45 });
-
-sections.forEach(s => navObserver.observe(s));
-
-/* ===== FADE IN AO SCROLLAR ===== */
-const fadeElements = document.querySelectorAll('.fade-in');
-
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      // Stagger delay baseado na posição na grid
-      const siblings = [...entry.target.parentElement.children];
-      const index = siblings.indexOf(entry.target);
-      const delay = index * 80;
-
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, delay);
-
-      fadeObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-fadeElements.forEach(el => fadeObserver.observe(el));
-
-/* ===== SKILL BARS: animar ao entrar ===== */
-const skillFills = document.querySelectorAll('.skill-fill');
-
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animated');
-      skillObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.3 });
-
-skillFills.forEach(bar => skillObserver.observe(bar));
-
-/* ===== CARDS DE PROJETO CLICÁVEIS ===== */
-document.querySelectorAll('.project-card[data-url]').forEach(card => {
-  card.addEventListener('click', (e) => {
-    // Ignora se o clique foi em um link interno (GitHub ou live)
-    if (e.target.closest('a')) return;
-    window.open(card.dataset.url, '_blank', 'noopener');
-  });
-});
-
-/* ===== CONTADOR ANIMADO (Sobre — stats) ===== */
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target, 10);
-  const duration = 1400;
-  const start = performance.now();
-
-  function update(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    // Ease out cubic
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(eased * target);
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      el.textContent = target;
-    }
-  }
-
-  requestAnimationFrame(update);
-}
-
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateCounter(entry.target);
-      counterObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stat-num[data-target]').forEach(el => {
-  counterObserver.observe(el);
-});
+mostrar('espeto');
