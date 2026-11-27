@@ -140,3 +140,33 @@ if (!calmo && 'IntersectionObserver' in window) {
   }, { threshold: 0.05 });
   document.querySelectorAll(grupos.join(',')).forEach(el => { el.classList.add('sobe'); observador.observe(el); });
 }
+
+// iPhone 3D: acompanha o mouse ou o dedo e balança de leve quando está parado
+const palco = document.getElementById('palco');
+const iphone = document.getElementById('iphone');
+if (!calmo) {
+  let alvo = null, rx = 4, ry = -24, visivel = true;
+  const mira = e => {
+    const r = palco.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * 1.2)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * 0.8)));
+    alvo = { rx: -y * 9, ry: x * 24 };
+  };
+  const solta = () => { alvo = null; };
+  document.getElementById('inicio').addEventListener('pointermove', mira, { passive: true });
+  document.getElementById('inicio').addEventListener('pointerleave', solta);
+  ['pointerup', 'pointercancel'].forEach(n => window.addEventListener(n, e => { if (e.pointerType !== 'mouse') solta(); }));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(palco);
+  const quadro = t => {
+    if (visivel) {
+      const meta = alvo || { rx: 4 + Math.sin(t / 1900) * 2, ry: -22 + Math.sin(t / 2600) * 10 };
+      rx += (meta.rx - rx) * 0.07;
+      ry += (meta.ry - ry) * 0.07;
+      iphone.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      iphone.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      iphone.style.translate = `0 ${(Math.sin(t / 1500) * 6).toFixed(1)}px`;
+    }
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+}

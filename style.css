@@ -30,14 +30,37 @@ b,strong{font-weight:600}
 .hero-texto>p:not(.caixa){color:var(--cinza)}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:30px}
 .demo{width:100%;max-width:390px;justify-self:end}
+/* iPhone em 3D feito só com CSS: camadas empilhadas dão a espessura */
+.palco{perspective:1300px;display:flex;justify-content:center;padding:14px 0 30px;position:relative;touch-action:pan-y}
+.palco::after{content:"";position:absolute;bottom:0;left:50%;width:240px;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,138,43,.28),transparent);pointer-events:none}
+.iphone{--rx:4deg;--ry:-24deg;position:relative;width:min(300px,82vw);height:620px;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.chassi,.botoes{position:absolute;inset:0;transform-style:preserve-3d}
+.chassi i{position:absolute;inset:0;border-radius:52px;background:linear-gradient(150deg,#d6d0c7,#77716a 28%,#a8a097 62%,#cfc7bc);transform:translateZ(calc(var(--z) * -1.8px))}
+.botoes i{position:absolute;width:4px;border-radius:3px;background:linear-gradient(#b4ada4,#55514c);transform:translateZ(-12px)}
+.botoes i:nth-child(1){left:-3px;top:108px;height:30px}
+.botoes i:nth-child(2){left:-3px;top:160px;height:56px}
+.botoes i:nth-child(3){left:-3px;top:228px;height:56px}
+.botoes i:nth-child(4){right:-3px;top:180px;height:88px}
+.tela{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:52px;background:#101010;border:9px solid #050505;box-shadow:0 0 0 2px #77716a;transform:translateZ(1px)}
+.tela::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 32%,transparent 74%,rgba(255,255,255,.05))}
+.status{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:.84rem}
+.ilha{position:absolute;left:50%;top:10px;width:92px;height:27px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.sinais{display:flex;align-items:flex-end;gap:2px;height:11px}
+.sinais i{width:3px;background:var(--branco);border-radius:1px;height:5px}
+.sinais i:nth-child(2){height:8px}.sinais i:nth-child(3){height:11px}
+.sinais u{width:22px;height:11px;margin-left:5px;border-radius:3px;background:var(--branco)}
+.fone{flex:1;min-height:0;display:flex;flex-direction:column}
+.fone-topo{padding:6px 20px 11px;border-bottom:1px solid var(--linha);line-height:1.35}
+.fone-topo span{display:block;font-size:.76rem;color:var(--cinza)}
+.conversa{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px;overflow:hidden}
+.digitar{display:flex;align-items:center;gap:8px;padding:6px 12px}
+.digitar span{flex:1;border:1px solid var(--linha-forte);border-radius:20px;padding:7px 14px;font-size:.84rem;color:var(--cinza)}
+.digitar i{width:34px;height:34px;border-radius:50%;background:var(--laranja)}
+.inicio-barra{flex:none;width:108px;height:4px;border-radius:4px;background:var(--branco);margin:5px auto 8px}
 .abas{display:flex;gap:8px;margin-bottom:12px}
 .abas button{flex:1;font:600 .95rem Inter,sans-serif;color:var(--cinza);background:transparent;border:1px solid var(--linha);border-radius:14px;padding:11px;cursor:pointer}
 .abas button[aria-pressed=true]{color:var(--branco);background:var(--painel);border-color:var(--linha-forte)}
-.fone{background:var(--painel);border:1px solid var(--linha-forte);border-radius:28px;overflow:hidden}
-.fone-topo{padding:14px 20px;border-bottom:1px solid var(--linha);line-height:1.35}
-.fone-topo span{display:block;font-size:.82rem;color:var(--cinza)}
-.conversa{height:390px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px;overflow:hidden}
-.msg{max-width:82%;padding:9px 14px;border-radius:16px;font-size:.95rem;font-weight:400;line-height:1.4;animation:entra .3s ease-out}
+.msg{max-width:82%;padding:9px 14px;border-radius:16px;font-size:.88rem;font-weight:400;line-height:1.38;animation:entra .3s ease-out}
 .msg.robo-msg{background:#2a2a2a;align-self:flex-start;border-bottom-left-radius:4px}
 .msg.cliente{background:var(--branco);color:var(--preto);align-self:flex-end;border-bottom-right-radius:4px}
 .msg.aviso{align-self:center;color:var(--laranja);border:1px solid var(--laranja);font-weight:600;font-size:.84rem}
