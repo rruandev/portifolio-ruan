@@ -130,7 +130,7 @@ document.fonts.ready.then(() => { pilulaAbas(abaAtiva()); marcarSecao(); });
 
 // Entrada em cascata conforme os blocos aparecem na tela
 if (!calmo && 'IntersectionObserver' in window) {
-  const grupos = ['.hero-texto > *', '.faixa > h2', '.robo, .robo li', '.projeto', '.extra', '.passos li', '.sobre > img, .sobre > div > *', '.contato > *'];
+  const grupos = ['.hero-texto > *', '.faixa > h2', '.robo, .robo li', '.projeto', '.extra', '.passos li', '.sobre > div > *', '.contato > *'];
   const observador = new IntersectionObserver(entradas => {
     entradas.filter(e => e.isIntersecting).forEach((e, i) => {
       e.target.style.setProperty('--i', i);
